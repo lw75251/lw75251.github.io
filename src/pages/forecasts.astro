@@ -30,7 +30,7 @@ const d = (s: string) => formatDate(new Date(s), 'long');
 
   {resolved.length > 0 && (
     <section class="score" aria-labelledby="track">
-      <h2 class="kicker" id="track">Track record</h2>
+      <h2 id="track">Track record</h2>
       <div class="score-grid">
         <div>
           <p class="big">{score.toFixed(3)}</p>
@@ -60,14 +60,14 @@ const d = (s: string) => formatDate(new Date(s), 'long');
 
   {open.length > 0 && (
     <section aria-labelledby="open">
-      <h2 class="kicker" id="open">Open</h2>
-      <ul class="entries">
+      <h2 id="open">Open</h2>
+      <ul class="fc">
         {open.map((f) => (
           <li>
             <div class="row">
               <span class="claim">{f.claim}</span>
               <span class="prob">{pct(f.p)}</span>
-              <span class="desc meta">Made {d(f.made)} · resolves {d(f.resolves)}</span>
+              <span class="meta">Made {d(f.made)} · resolves {d(f.resolves)}</span>
             </div>
           </li>
         ))}
@@ -77,14 +77,14 @@ const d = (s: string) => formatDate(new Date(s), 'long');
 
   {resolved.length > 0 && (
     <section aria-labelledby="resolved">
-      <h2 class="kicker" id="resolved">Resolved</h2>
-      <ul class="entries">
+      <h2 id="resolved">Resolved</h2>
+      <ul class="fc">
         {resolved.map((f) => (
           <li>
             <div class="row">
               <span class="claim">{f.claim}</span>
               <span class="prob">{pct(f.p)} <span class={f.outcome ? 'yes' : 'no'}>{f.outcome ? 'Yes' : 'No'}</span></span>
-              <span class="desc meta">Made {d(f.made)} · resolved {d(f.resolvedOn ?? f.resolves)}{f.note && ` · ${f.note}`}</span>
+              <span class="meta">Made {d(f.made)} · resolved {d(f.resolvedOn ?? f.resolves)}{f.note && ` · ${f.note}`}</span>
             </div>
           </li>
         ))}
@@ -96,21 +96,23 @@ const d = (s: string) => formatDate(new Date(s), 'long');
 </Base>
 
 <style>
-  .sub { margin: 1rem 0 2.5rem; }
-  .claim { font-family: var(--serif); font-size: 1.15rem; line-height: 1.35; }
-  .prob { font-family: ui-monospace, monospace; font-size: 0.95rem; white-space: nowrap; }
-  .yes, .no { font-size: 0.75rem; margin-left: 0.4rem; padding: 0.1rem 0.4rem; border-radius: 4px; background: var(--surface); }
-  .yes { color: var(--ink); }
-  .no { color: var(--muted); text-decoration: line-through; }
-  .score-grid { display: grid; grid-template-columns: 1fr 260px; gap: 2rem; align-items: center; }
-  .big { font-family: var(--serif); font-size: 3.5rem; line-height: 1; margin: 0 0 0.5rem; }
-  .small { font-size: 0.9rem; margin: 0; }
+  .sub { margin: 0.75rem 0 2.5rem; }
+  .fc { list-style: none; margin: 0; padding: 0; }
+  .fc li { border-bottom: 1px solid var(--rule); }
+  .fc li:last-child { border-bottom: 0; }
+  .row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0.25rem 1.5rem; padding-block: 1rem; }
+  .prob { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .meta { grid-column: 1 / -1; color: var(--muted); font-size: 0.9rem; }
+  .yes, .no { font-weight: 400; font-size: 0.85rem; margin-left: 0.4rem; color: var(--muted); }
+  .score-grid { display: grid; grid-template-columns: 1fr 260px; gap: 2rem; align-items: center; padding-top: 1.25rem; }
+  .big { font-size: 3rem; font-weight: 600; line-height: 1; margin: 0 0 0.5rem; font-variant-numeric: tabular-nums; }
+  .small { font-size: 0.9rem; }
   figure { margin: 0; }
   svg { width: 100%; height: auto; display: block; }
-  svg text { font-family: ui-monospace, monospace; font-size: 10px; fill: var(--muted); }
+  svg text { font-size: 10px; fill: var(--muted); }
   .frame { fill: none; stroke: var(--rule); }
-  .diag { stroke: var(--line); stroke-dasharray: 3 4; }
-  .pt { fill: var(--accent); fill-opacity: 0.85; }
+  .diag { stroke: var(--muted); stroke-dasharray: 3 4; }
+  .pt { fill: var(--link); fill-opacity: 0.85; }
   figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
   @media (max-width: 560px) { .score-grid { grid-template-columns: 1fr; } }
 </style>

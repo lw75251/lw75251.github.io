@@ -1,7 +1,6 @@
 ---
-import '@fontsource-variable/inter';
-import '@fontsource-variable/newsreader/opsz.css';
-import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/ibm-plex-sans';
+import '@fontsource-variable/ibm-plex-sans/wght-italic.css';
 import '../styles/global.css';
 import { SITE, RESUME_MAILTO, hasPublishedWriting, hasForecasts } from '../site';
 
@@ -10,10 +9,8 @@ interface Props {
   description?: string;
   noindex?: boolean;
   type?: 'website' | 'article';
-  wide?: boolean;
-  quietFooter?: boolean;
 }
-const { title, description = SITE.description, noindex = false, type = 'website', wide = false, quietFooter = false } = Astro.props;
+const { title, description = SITE.description, noindex = false, type = 'website' } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
@@ -57,8 +54,8 @@ const person = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Leon Wu: staff data scientist for product, growth and revenue" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {showWriting && <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />}
@@ -66,31 +63,25 @@ const person = {
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class:list={['site-header wrap', { wide }]}>
-      <a href="/" class="mark" aria-label="Leon Wu, home">
-        <svg class="mark-dot" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-          <circle cx="10" cy="10" r="8.5" class="ring" />
-          <circle cx="10" cy="10" r="4" class="dot" />
-        </svg>
-        <span>Leon Wu</span>
-      </a>
+    <header class="site-header wrap">
+      <a href="/" class="site-name">Leon Wu</a>
       <nav aria-label="Main">
         {nav.map((n) => (
           <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
         ))}
       </nav>
     </header>
-    <main id="main" class:list={['wrap', { wide }]}>
+    <main id="main" class="wrap">
       <slot />
     </main>
-    <footer class:list={['site-footer wrap', { wide }]}>
+    <footer class="site-footer wrap">
       <span>Leon Wu · Bay Area</span>
-      {!quietFooter && <span class="links">
+      <span class="links">
         <a href={`mailto:${SITE.email}`}>Email</a>
         <a href={SITE.linkedin}>LinkedIn</a>
         <a href={SITE.github}>GitHub</a>
         <a href={RESUME_MAILTO}>Resume</a>
-      </span>}
+      </span>
     </footer>
   </body>
 </html>

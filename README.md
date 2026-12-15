@@ -19,14 +19,13 @@ Add a Markdown file to `src/content/writing/`:
 title: "Post title"
 description: "One sentence for lists, RSS and link previews."
 date: 2026-12-01
-draft: true     # visible in `npm run dev` only; listed as "On the desk" on the homepage
+draft: true     # visible in `npm run dev` only
 ---
 ```
 
 Set `draft: false` to publish. Until at least one essay is published, Writing stays out of the
 nav, off the homepage and out of the sitemap. Highlighted `TODO` markers in drafts show where real
-details are needed; remove them all before publishing. Every post gets its own "signal" line (`src/components/Signal.astro`),
-seeded from its filename, so it stays the same over time.
+details are needed; remove them all before publishing.
 
 ## Forecasts
 
@@ -38,8 +37,7 @@ homepage after 5 resolved forecasts.
 
 ## Other content
 
-- Homepage intro, selected work, side projects: `src/pages/index.astro`
-- Off the clock, lineage and contact: bottom of `src/pages/index.astro` (`/about` and `/now` redirect home)
+- Homepage intro, work, side projects, experience and the outside-work note: `src/pages/index.astro` (`/about` and `/now` redirect home)
 - Links, email, page title and meta description: `src/site.ts`
 - Link-preview image: `public/og.png`. Regenerate with `npm run og` after changing the tagline or headline.
   It renders with Playwright, which isn't a project dependency (to keep deploys light). One-time setup:

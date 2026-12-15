@@ -8,18 +8,15 @@ const root = path.resolve(__dirname, '..');
 const font = (p) => 'file://' + path.join(root, 'node_modules/@fontsource-variable', p);
 
 const html = `<!doctype html><html><head><style>
-@font-face { font-family: N; src: url(${font('newsreader/files/newsreader-latin-opsz-normal.woff2')}); }
-@font-face { font-family: N; font-style: italic; src: url(${font('newsreader/files/newsreader-latin-opsz-italic.woff2')}); }
-@font-face { font-family: I; src: url(${font('inter/files/inter-latin-wght-normal.woff2')}); }
-body { margin: 0; width: 1200px; height: 630px; background: #f7f5f0; color: #1c1b19; font-family: I; }
+@font-face { font-family: P; font-weight: 100 700; src: url(${font('ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2')}); }
+body { margin: 0; width: 1200px; height: 630px; background: #fff; color: #16181d; font-family: P; }
 .c { padding: 80px 90px; box-sizing: border-box; height: 100%; display: flex; flex-direction: column; }
-.n { font-family: N; font-weight: 500; font-size: 40px; display: flex; align-items: center; gap: 16px; }
-.k { font-family: ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: #5f5d57; font-size: 20px; margin-top: 10px; }
-.l { margin-top: auto !important; margin-bottom: 20px; font-family: N; font-size: 60px; line-height: 1.15; margin-top: 46px; max-width: 980px; }
-.l em { color: #b83c0a; }
+.n { font-weight: 600; font-size: 44px; }
+.k { color: #5b616e; font-size: 28px; margin-top: 8px; }
+.l { margin-top: auto; font-size: 54px; font-weight: 500; line-height: 1.2; max-width: 980px; }
 </style></head><body><div class="c">
-<div class="n"><svg width="34" height="34" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#b83c0a" stroke-width="1.5" opacity="0.45"/><circle cx="10" cy="10" r="4" fill="#b83c0a"/></svg><span>Leon Wu</span></div><div class="k">Staff Data Scientist · Early Replit</div>
-<div class="l">I rebuilt and scaled <em>Oracle</em>, Replit's internal analytics agent, to over half the company.</div>
+<div class="n">Leon Wu</div><div class="k">Staff Data Scientist at Replit</div>
+<div class="l">I rebuilt and scaled Oracle, Replit's internal analytics agent, to over half the company.</div>
 </div></body></html>`;
 
 (async () => {
