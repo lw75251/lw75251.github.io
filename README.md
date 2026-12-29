@@ -1,6 +1,7 @@
 # lw75251.github.io
 
-Leon Wu's personal site, built with [Astro](https://astro.build). Plain CSS, no client-side JavaScript.
+Leon Wu's personal site, built with [Astro](https://astro.build). Plain CSS, no client-side JavaScript
+apart from an optional analytics script.
 
 ## Develop
 
@@ -44,6 +45,15 @@ homepage after 5 resolved forecasts.
 - Link-preview image: `public/og.png`. Regenerate with `npm run og` after changing the tagline or headline.
   It renders with Playwright, which isn't a project dependency (to keep deploys light). One-time setup:
   `npm i --no-save playwright && npx playwright install chromium`.
+
+## Analytics
+
+Page views are counted with [GoatCounter](https://www.goatcounter.com) (no cookies). Set `goatcounter` in `src/site.ts` to
+the site code (the `xyz` in `xyz.goatcounter.com`); leave it empty to turn analytics off. It only loads in production builds.
+
+- Clicks on Email, LinkedIn, GitHub and Resume are counted as `click-*` events, via `data-goatcounter-click` on the link.
+- Add `?ref=some-name` to links you share, e.g. `/?ref=li-oracle`, to see which post a visit came from.
+- To leave out your own visits, open the live site once with `#toggle-goatcounter` at the end of the URL, in each browser you use.
 
 ## Deploy
 

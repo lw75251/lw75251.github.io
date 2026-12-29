@@ -9,6 +9,8 @@ export const SITE = {
   email: 'lw75251@gmail.com',
   github: 'https://github.com/lw75251',
   linkedin: 'https://www.linkedin.com/in/aleonwu/',
+  /** GoatCounter site code: the `xyz` in xyz.goatcounter.com. Empty = no analytics script at all. */
+  goatcounter: '',
 };
 
 export const RESUME_MAILTO = `mailto:${SITE.email}?subject=${encodeURIComponent('Resume request')}`;

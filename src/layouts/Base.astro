@@ -63,6 +63,9 @@ const person = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {showWriting && <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />}
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    {import.meta.env.PROD && SITE.goatcounter && (
+      <script is:inline async src="https://gc.zgo.at/count.js" data-goatcounter={`https://${SITE.goatcounter}.goatcounter.com/count`}></script>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -86,10 +89,10 @@ const person = {
     <footer class:list={['site-footer wrap', { wide }]}>
       <span>Leon Wu · Bay Area</span>
       {!quietFooter && <span class="links">
-        <a href={`mailto:${SITE.email}`}>Email</a>
-        <a href={SITE.linkedin}>LinkedIn</a>
-        <a href={SITE.github}>GitHub</a>
-        <a href={RESUME_MAILTO}>Resume</a>
+        <a href={`mailto:${SITE.email}`} data-goatcounter-click="click-email">Email</a>
+        <a href={SITE.linkedin} data-goatcounter-click="click-linkedin">LinkedIn</a>
+        <a href={SITE.github} data-goatcounter-click="click-github">GitHub</a>
+        <a href={RESUME_MAILTO} data-goatcounter-click="click-resume">Resume</a>
       </span>}
     </footer>
   </body>
